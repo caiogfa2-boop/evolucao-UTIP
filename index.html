@@ -171,6 +171,9 @@
         </div>
 
         <div class="flex items-center gap-2">
+          <button id="importEvoModalBtn" class="px-3 py-1.5 bg-teal-600/90 hover:bg-teal-500 border border-teal-400/50 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <i data-lucide="file-input" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Importar evolução pronta</span><span class="sm:hidden">Importar</span>
+          </button>
           <button id="generateReportTopBtn" class="px-3 py-1.5 bg-white text-teal-800 hover:bg-teal-50 rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
             <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Gerar Evolução
           </button>
@@ -432,6 +435,7 @@
             </summary>
             <div class="p-4 space-y-3 border-t border-slate-100">
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Em uso</label><textarea id="f_s1_use" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
+              <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Exames:</label><textarea id="f_s1_exams" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Impressão</label><textarea id="f_s1_imp" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Programação</label><textarea id="f_s1_prog" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
             </div>
@@ -448,6 +452,7 @@
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Em uso</label><textarea id="f_s2_use" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1">** Fez uso</label><textarea id="f_s2_past" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Suporte ventilatório</label><textarea id="f_s2_vent" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
+              <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Exames:</label><textarea id="f_s2_exams" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Impressão</label><textarea id="f_s2_imp" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Programação</label><textarea id="f_s2_prog" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
             </div>
@@ -464,9 +469,9 @@
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Em uso</label><textarea id="f_s3_use" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1">** Fez uso</label><textarea id="f_s3_past" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Invasões</label><textarea id="f_s3_inv" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
-              <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Lab</label><textarea id="f_s3_lab" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
-              <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Culturas</label><textarea id="f_s3_cult" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
-              <div><label class="block text-xs font-semibold text-slate-600 mb-1">Sorologias / Carga Viral / CD4 / Fundo de olho</label><textarea id="f_s3_sero" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
+              <div><label class="block text-xs font-semibold text-slate-600 mb-1">Laboratório (# Lab:)</label><textarea id="f_s3_lab" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
+              <div><label class="block text-xs font-semibold text-slate-600 mb-1">Culturas (# Culturas:)</label><textarea id="f_s3_cult" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
+              <div><label class="block text-xs font-semibold text-slate-600 mb-1">Outros exames (# Outros exames:)</label><textarea id="f_s3_other" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Impressão</label><textarea id="f_s3_imp" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Programação</label><textarea id="f_s3_prog" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
             </div>
@@ -481,6 +486,7 @@
             <div class="p-4 space-y-3 border-t border-slate-100">
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Em uso</label><textarea id="f_s4_use" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1">** Fez uso</label><textarea id="f_s4_past" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
+              <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Exames:</label><textarea id="f_s4_exams" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Impressão</label><textarea id="f_s4_imp" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Programação</label><textarea id="f_s4_prog" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
             </div>
@@ -496,6 +502,7 @@
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Em uso</label><textarea id="f_s5_use" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Hemocomponentes</label><textarea id="f_s5_hemo" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Lab</label><textarea id="f_s5_lab" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
+              <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Exames:</label><textarea id="f_s5_exams" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Impressão</label><textarea id="f_s5_imp" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Programação</label><textarea id="f_s5_prog" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
             </div>
@@ -511,6 +518,7 @@
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Em uso</label><textarea id="f_s6_use" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Imagem</label><textarea id="f_s6_img" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Lab</label><textarea id="f_s6_lab" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
+              <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Exames:</label><textarea id="f_s6_exams" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1">Outros exames</label><textarea id="f_s6_other" rows="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Programação</label><textarea id="f_s6_prog" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
             </div>
@@ -524,7 +532,7 @@
             </summary>
             <div class="p-4 space-y-3 border-t border-slate-100">
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Fez uso de</label><textarea id="f_s7_past" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
-              <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Exames</label><textarea id="f_s7_labs" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
+              <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Exames:</label><textarea id="f_s7_labs" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1"># Programação</label><textarea id="f_s7_prog" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
             </div>
           </details>
@@ -540,6 +548,7 @@
               <div><label class="block text-xs font-semibold text-slate-600 mb-1">TH HV</label><input id="f_s8_thHv" type="text" placeholder="Ex: 26ml/kg" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600" /></div>
               <div><label class="block text-xs font-semibold text-slate-600 mb-1">TH veículo</label><input id="f_s8_thVeh" type="text" placeholder="Ex: 71ml/kg" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600" /></div>
               <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">THT (Taxa Hídrica Total)</label><input id="f_s8_tht" type="text" placeholder="Ex: 101ml/kg" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600" /></div>
+              <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1"># Exames:</label><textarea id="f_s8_exams" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-teal-600"></textarea></div>
             </div>
           </details>
         </section>
@@ -580,19 +589,39 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: TEXTO PRONTO PARA PRONTUÁRIO ==================== -->
+  <!-- ==================== MODAL: TEXTO DE EVOLUÇÃO ==================== -->
   <div id="reportModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-fade">
       <div class="px-5 py-3.5 bg-teal-800 text-white flex items-center justify-between">
-        <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Evolução Pronta (Copiar e Colar)</h3>
+        <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Evolução Pronta para Prontuário</h3>
         <button id="closeReportModalBtn" class="p-1.5 hover:bg-white/15 rounded-lg transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-4 flex-1 overflow-y-auto custom-scroll">
-        <textarea id="reportTextarea" readonly rows="20" class="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs text-slate-800 leading-relaxed outline-none resize-none"></textarea>
+        <textarea id="reportTextarea" readonly rows="18" class="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs text-slate-800 leading-relaxed outline-none resize-y"></textarea>
       </div>
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
         <button id="copyReportBtn" class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-2">
           <i data-lucide="copy" class="w-4 h-4"></i> Copiar Texto
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: IMPORTAR EVOLUÇÃO PRONTA ==================== -->
+  <div id="importEvoModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-fade">
+      <div class="px-5 py-3.5 bg-teal-800 text-white flex items-center justify-between">
+        <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="file-input" class="w-4 h-4"></i> Importar Evolução Pronta (Caminho Inverso)</h3>
+        <button id="closeImportEvoModalBtn" class="p-1.5 hover:bg-white/15 rounded-lg transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-4 flex-1 overflow-y-auto custom-scroll space-y-3">
+        <p class="text-xs text-slate-600">Cole abaixo uma evolução completa no formato padrão da UTIP (<code class="bg-slate-100 px-1 rounded"># EVOLUÇÃO MÉDICA DIURNA - UTIP # ...</code>). O sistema vai identificar e preencher os campos automaticamente na evolução atual.</p>
+        <textarea id="importEvoTextarea" rows="16" placeholder="Cole a evolução completa aqui..." class="w-full p-3.5 rounded-xl border border-slate-300 bg-slate-50 font-mono text-xs text-slate-800 leading-relaxed outline-none focus:border-teal-600 resize-y"></textarea>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button id="cancelImportEvoBtn" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-xl transition">Cancelar</button>
+        <button id="runImportEvoBtn" class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-2">
+          <i data-lucide="wand-2" class="w-4 h-4"></i> Preencher campos automaticamente
         </button>
       </div>
     </div>
@@ -732,14 +761,14 @@
         efAbd: '',
         efExt: '',
         efGen: '',
-        s1_use: '', s1_imp: '', s1_prog: '',
-        s2_title: '', s2_use: '', s2_past: '', s2_vent: '', s2_imp: '', s2_prog: '',
-        s3_title: '', s3_use: '', s3_past: '', s3_inv: '', s3_lab: '', s3_cult: '', s3_sero: '', s3_imp: '', s3_prog: '',
-        s4_use: '', s4_past: '', s4_imp: '', s4_prog: '',
-        s5_use: '', s5_hemo: '', s5_lab: '', s5_imp: '', s5_prog: '',
-        s6_use: '', s6_img: '', s6_lab: '', s6_other: '', s6_prog: '',
+        s1_use: '', s1_exams: '', s1_imp: '', s1_prog: '',
+        s2_title: '', s2_use: '', s2_past: '', s2_vent: '', s2_exams: '', s2_imp: '', s2_prog: '',
+        s3_title: '', s3_use: '', s3_past: '', s3_inv: '', s3_lab: '', s3_cult: '', s3_other: '', s3_imp: '', s3_prog: '',
+        s4_use: '', s4_past: '', s4_exams: '', s4_imp: '', s4_prog: '',
+        s5_use: '', s5_hemo: '', s5_lab: '', s5_exams: '', s5_imp: '', s5_prog: '',
+        s6_use: '', s6_img: '', s6_lab: '', s6_exams: '', s6_other: '', s6_prog: '',
         s7_past: '', s7_labs: '', s7_prog: '',
-        s8_diet: '', s8_thHv: '', s8_thVeh: '', s8_tht: '',
+        s8_diet: '', s8_thHv: '', s8_thVeh: '', s8_tht: '', s8_exams: '',
         finalImp: '',
         conducts: '',
         programming: ''
@@ -788,12 +817,14 @@
             efExt: 'MMII: edema 3+/4+, pulsos amplos.\nMMSS: edema 3+/4+, pulsos amplos.',
             efGen: 'descamação com leve hiperemia perianal para além de região de fraldas, melhor evolutivamente, com edema de bolsa escrotal discreto.',
             s1_use: '- Fentanil 3 mcg/kg/h = 1,5 ml/h (Di 21/12)\n- Midazolam 0,3 mg/kg/h = 1,5 ml/h (Di 21/12)\n- Precedex 1 mcg/kg/h = 1,8 ml/h (Di 21/12)\n- Rocurônio 12 mcg/kg/min = 1 ml/h (Di 24/12)',
+            s1_exams: '',
             s1_imp: 'lactente sedado e bloqueado, sem qualquer reação ao manuseio, porém sem melhores parâmetros para avaliar sedação no momento (BIS não disponível).',
             s1_prog: '- Solicito BIS -> não disponível',
             s2_title: 'SARA grave | TOT + PCV',
             s2_use: '',
             s2_past: 'óxido Nítrico (25-28/12)',
             s2_vent: 'TOT 3,5 com cuff - CL 12 (Di 21/12) -> PCV 16+8x30x0,7x50 %',
+            s2_exams: '',
             s2_imp: 'lactente com ReTOT em 21/12 por sonolência e restrição torácica por distensão abdominal. Apresentou piora significativa desde 26/12, com hipoxemia refratária + acidose respiratória e necessidade de parametros altissimos, sendo necessario inicio de NO. Feita tentativa de prona em 25/12, sem sucesso. Tolerou suspensão de NO ontem, no momento com melhora evolutiva e tolerando redução lenta de parâmetros ventilatórios, apesar de ainda elevados.',
             s2_prog: '- Coleto GSA -> 7,4/50,3/80,5/29,7/7/96,5%/Lactato 2,2',
             s3_title: 'Infecção pelo HIV (Carga Viral HIV detectável em 23 e 25/11) | Sepse - foco abdominal? (20/12)',
@@ -802,21 +833,24 @@
             s3_inv: '- D14 PVJIE 3Fr duplo lúmen (16/12)\n- D9 PVJID 3Fr duplo lúmen (21/12)\n- D5 PAI tibial E (25/12)\n- SNG (21/12)\n- CVD (21/12)\n- SNE (16/11)',
             s3_lab: '(26/12 - 8h): Leuco 8910 (0/0/0/0/3/56/24/17) | PCR 111,2 | PCT 51,51\n(26/12 - 18h): Leuco 6250 (0/0/0/0/0/66/26/8)\n(27/12): Leuco 6400 (0/0/0/0/0/79/16/5) | PCR 49,2 | Procal 18,45\n(28/12) Leuco 5590 (0/0/0/0/0/82/13/5) | PCR 23,8 | PCT 6,36',
             s3_cult: '(Culturas anteriores - evolução dia 20/12)\n- AT (14/12): Acinetobacter MDR 1.000.000 + Klebsiella pneumoniae MDR 100.000\n- HMC (16/12): BGN Não fermentador (pelo lab: Pseudomonas)\n- HMC micobactéria (17/12): E/A\n- HMC (20/12): Negativa | URC (20/12): Negativa\n- HMC (21/12): Alcaligenes faecalis sensível à Ceftazidima\n- HMC (24/12): Acinetobacter Lwoffii\n- HMC (27/12): E/A | HMC (29/12): E/A | URC (29/12): E/A',
-            s3_sero: '# TB-LAM (02/12): negativo | PPD (05/12): não reagente\n# CRAg (01/12): negativo | PCR CMV (30/11): não detectável\n# PCR Toxoplasmose e Herpes 1 e 2 (16/12): não detectado\n# Carga viral: (12/05 | 25/05 | 23/06) não detectável | (23/11): 106.000 cópias | (25/11): 7.840.000 cópias\n# CD4 (25/11): 1943 (45%) | (15/12): 578 (32%)\n# Fundo de olho (16/12): sem alterações',
+            s3_other: '# TB-LAM (02/12): negativo | PPD (05/12): não reagente\n# CRAg (01/12): negativo | PCR CMV (30/11): não detectável\n# PCR Toxoplasmose e Herpes 1 e 2 (16/12): não detectado\n# Carga viral: (12/05 | 25/05 | 23/06) não detectável | (23/11): 106.000 cópias | (25/11): 7.840.000 cópias\n# CD4 (25/11): 1943 (45%) | (15/12): 578 (32%)\n# Fundo de olho (16/12): sem alterações',
             s3_imp: 'lactente vinha apresentando-se afebril há mais de 48h, todavia hoje pela manhã apresentou pico febril 38,3ºC, sendo optado por novo rastreio infeccioso com HMC + URC + cultura aspirado traqueal. Mantém estabilidade hemodinâmica.',
             s3_prog: '- Retirar CVC VJIE hoje > puncionar novo acesso amanhã para NPT\n- Colho novo lab + HMC\n- Coletado EAS + URC\n- Aguardo coleta de aspirado traqueal\n- Aguarda genotipagem HIV\n- Aguarda HMC micobactérias (17/12)\n- Aguardo HMC (27/12)',
             s4_use: '- Furosemida 4 mg/kg/dia de 4/4h\n- Anlodipino 0,1mg/kg/dia 24/24h (Di 28/12)',
             s4_past: 'Furosemida IC (30/11-08/12) | Hidroclorotiazida (05-07/12) | Clonidina (14-20/12) | Anlodipino (17-20/12) | Espironolactona (05-21/12) | Furosemida IC (21-22/12) | Albumina 1 g/kg + Furosemida (23/12) | Aminofilina (25/12) | Furosemida IC + Aminofilina (25-26/12) | Vasopressina (25-26/12) | Adrenalina (25/12-27/12) | Noradrenalina (20/12-27/12) | Hidrocortisona (25-29/12)',
+            s4_exams: '',
             s4_imp: 'lactente apresentou redução da diurese durante o dia de ontem após redução de furosemida, com BH mais positivo. No momento melhor distribuído, com melhora da diurese nas últimas 6h após ajuste de furosemida. Ontem apresentou pico hipertensivo (PAS 160mmHg) com necessidade de hidralazina EV ACM e, após, retorno de anlodipino.',
             s4_prog: '- Suspendo hidrocortisona\n- Aguarda laudo ECOTT (23/12)\n- Objetivar BH negativo',
             s5_use: '',
             s5_hemo: '- 1 CH (24-27-30/11 | 01-08-09-14-15-19-22-24-25/12)\n- 1 CP (26-27-30/11) | (01-08-09-10-13-14-15-16-17-18-19-20-21-23-24-25/12)\n- Crioprecipitado (24/12)',
             s5_lab: '(26/12 - 8h): Hb 7,9 | Hto 22,9% | Plaq 6.000 | TAP 11,9 | INR 1,11 | PTT 30,5 | PTTr 1,13 | Fibrinogênio 204,7\n(26/12 - 18h): Hb 7,5 | Hto 21,2% | Plaq 37.000\n(28/12): Hb 9,9 | Ht 28,9 | Plaq 15.000 | TAP 13 | INR 1,22 | TTPA 27,8 | Fibrinogenio 117,8',
+            s5_exams: '',
             s5_imp: 'lactente politransfundido, não apresentou necessidade de transfusão nas últimas 24h. Sem sangramento ativo.',
             s5_prog: '- Coleto novo laboratório',
             s6_use: '- Omeprazol 2 mg/kg/dia\n- HV SG 25% (TH 30 | Osm 200 | K 3 | TIG 4,2 | Ca 200)',
             s6_img: 'USG abdome 15/12: hepatomegalia, esplenomegalia, ascite, sem coleção fúngica',
             s6_lab: '(28/12): Ur 36 | Cr 0,42 | PT 6,2 | Alb 3,6 | BT 0,38 | BD 0,17 | TGO 39 | TGP 14 | FA 296 | GGT 93 | Cl 107,2 | Na 138 | K 3,7 | Ca 10,1 | Mg 1,6 | P 3,2 | Amilase 7 | Lipase 18 | LDH 617',
+            s6_exams: '',
             s6_other: 'Teste do suor (12/11): negativo',
             s6_prog: '- Colho novo laboratório\n- Ajusto HV -> SG 25% (TH 25 | Osm 200 | K 3 | TIG 4)\n- Solicito NPT para amanhã -> Aa 1,5 | Lip 1 | TIG 5,5 + vitaminas + oligoelementos',
             s7_past: '- IVIG (18/12 | 26/12)',
@@ -826,9 +860,10 @@
             s8_thHv: '26ml/kg',
             s8_thVeh: '71ml/kg',
             s8_tht: '101ml/kg',
-            finalImp: 'lactente com SIDA grave, cursando novamente com quadro de bacteremia e choque séptico de provável foco abdominal. No dia 25/12 evoluiu com instabilidade hemodinâmica importante, com anasarca, hipotensão, dessaturação e sangramento via TOT. Iniciada Adrenalina, Vasopressina e hidrocortisona de choque. Devido a hipoxemia refrataria e grave com acidose respiratoria, foram necessarios parâmetros ventilatórios altissimos e óxido nítrico. Tentativa de prona, com aparente boa resposta por 2 horas e depois retorno de queda de saturação e hipoxemia. Associada Ceftazidima, conforme orientação da CCIH. Em 25/12, suspensa NPT devido à persistência de BH positivo e anasarca, sendo iniciada bomba diuretica com Furosemida e Aminofilina, após a qual passa a ter melhora da diurese. No momento, sedado e bloqueado, grave, porém com ausculta pulmonar e distensão abdominal melhores evolutivamente, tendo tolerado suspensão de óxido nitrico e de aminas. Hoje apresentou novo pico febril após ter permanecido cerca de 48h afebril, sendo coletado novo rastreio infeccioso.',
-            conducts: '- Solicito BIS -> não disponível\n- Coleto GSA -> 7,4/50,3/80,5/29,7/7/96,5%/Lactato 2,2\n- Retirar CVC VJIE hoje > puncionar novo acesso amanhã para NPT\n- Colho novo lab + HMC\n- Coletado EAS + URC\n- Aguardo coleta de aspirado traqueal\n- Aguarda genotipagem HIV\n- Aguarda HMC micobactérias (17/12)\n- Aguardo HMC (27/12)\n- Suspendo hidrocortisona\n- Aguarda laudo ECOTT (23/12)\n- Visar BH negativo\n- Ajusto HV -> SG 25% (TH 25 | Osm 200 | K 3 | TIG 4)\n- Solicito NPT para amanhã -> Aa 1,5 | Lip 1 | TIG 5,5 + vitaminas + oligoelementos',
-            programming: '- Aguarda isoaglutinina anti-A e anti-B --> entregar na farmácia (necessário para Rio Farmes para solicitação de IVIG)\n- Dosar IgG 3 semanas após infusão de IVIG (18/01/26).'
+            s8_exams: '',
+            finalImp: '',
+            conducts: '',
+            programming: ''
           }
         ]
       };
@@ -995,14 +1030,14 @@
       'volIn','volOut','diuresisMl','diuresisRate','gastricDrain','evacuation','vomiting',
       'tax','fc','fr','pas','pad','pam','spo2','hgt',
       'efVitals','efGeneral','efAcv','efAr','efAbd','efExt','efGen',
-      's1_use','s1_imp','s1_prog',
-      's2_title','s2_use','s2_past','s2_vent','s2_imp','s2_prog',
-      's3_title','s3_use','s3_past','s3_inv','s3_lab','s3_cult','s3_sero','s3_imp','s3_prog',
-      's4_use','s4_past','s4_imp','s4_prog',
-      's5_use','s5_hemo','s5_lab','s5_imp','s5_prog',
-      's6_use','s6_img','s6_lab','s6_other','s6_prog',
+      's1_use','s1_exams','s1_imp','s1_prog',
+      's2_title','s2_use','s2_past','s2_vent','s2_exams','s2_imp','s2_prog',
+      's3_title','s3_use','s3_past','s3_inv','s3_lab','s3_cult','s3_other','s3_imp','s3_prog',
+      's4_use','s4_past','s4_exams','s4_imp','s4_prog',
+      's5_use','s5_hemo','s5_lab','s5_exams','s5_imp','s5_prog',
+      's6_use','s6_img','s6_lab','s6_exams','s6_other','s6_prog',
       's7_past','s7_labs','s7_prog',
-      's8_diet','s8_thHv','s8_thVeh','s8_tht',
+      's8_diet','s8_thHv','s8_thVeh','s8_tht','s8_exams',
       'finalImp','conducts','programming'
     ];
 
@@ -1293,11 +1328,79 @@
 
       out.push(`\nSISTEMAS:`);
       // 1
-      if (e.s1_use || e.s1_imp || e.s1_prog) {
+      if (e.s1_use || e.s1_exams || e.s1_imp || e.s1_prog) {
         out.push(`\n1) NEUROLÓGICO:`);
         if (e.s1_use) out.push(`# Em uso:\n${e.s1_use}`);
+        if (e.s1_exams) out.push(`# Exames:\n${e.s1_exams}`);
         if (e.s1_imp) out.push(`# Impressão: ${e.s1_imp}`);
         if (e.s1_prog) out.push(`# Programação:\n${e.s1_prog}`);
+      }
+      // 2
+      if (e.s2_title || e.s2_use || e.s2_past || e.s2_vent || e.s2_exams || e.s2_imp || e.s2_prog) {
+        out.push(`\n2) RESPIRATÓRIO:${e.s2_title ? ' ' + e.s2_title : ''}`);
+        if (e.s2_use) out.push(`# Em uso:\n${e.s2_use}`);
+        if (e.s2_past) out.push(`** Fez uso: ${e.s2_past}`);
+        if (e.s2_vent) out.push(`# Suporte ventilatório: ${e.s2_vent}`);
+        if (e.s2_exams) out.push(`# Exames:\n${e.s2_exams}`);
+        if (e.s2_imp) out.push(`# Impressão: ${e.s2_imp}`);
+        if (e.s2_prog) out.push(`# Programação:\n${e.s2_prog}`);
+      }
+      // 3
+      if (e.s3_title || e.s3_use || e.s3_past || e.s3_inv || e.s3_lab || e.s3_cult || e.s3_other || e.s3_imp || e.s3_prog) {
+        out.push(`\n3) INFECCIOSO:${e.s3_title ? ' ' + e.s3_title : ''}`);
+        if (e.s3_use) out.push(`# Em uso:\n${e.s3_use}`);
+        if (e.s3_past) out.push(`** Fez: ${e.s3_past}`);
+        if (e.s3_inv) out.push(`# Invasões:\n${e.s3_inv}`);
+        if (e.s3_lab) out.push(`# Lab:\n${e.s3_lab}`);
+        if (e.s3_cult) out.push(`# Culturas:\n${e.s3_cult}`);
+        if (e.s3_other) out.push(`# Outros exames:\n${e.s3_other}`);
+        if (e.s3_imp) out.push(`# Impressão: ${e.s3_imp}`);
+        if (e.s3_prog) out.push(`# Programação:\n${e.s3_prog}`);
+      }
+      // 4
+      if (e.s4_use || e.s4_past || e.s4_exams || e.s4_imp || e.s4_prog) {
+        out.push(`\n4) HEMODINÂMICO:`);
+        if (e.s4_use) out.push(`# Em uso:\n${e.s4_use}`);
+        if (e.s4_past) out.push(`** Fez: ${e.s4_past}`);
+        if (e.s4_exams) out.push(`# Exames:\n${e.s4_exams}`);
+        if (e.s4_imp) out.push(`# Impressão: ${e.s4_imp}`);
+        if (e.s4_prog) out.push(`# Programação:\n${e.s4_prog}`);
+      }
+      // 5
+      if (e.s5_use || e.s5_hemo || e.s5_lab || e.s5_exams || e.s5_imp || e.s5_prog) {
+        out.push(`\n5) HEMATOLÓGICO:`);
+        if (e.s5_use) out.push(`# Em uso:\n${e.s5_use}`);
+        if (e.s5_hemo) out.push(`# Hemocomponentes:\n${e.s5_hemo}`);
+        if (e.s5_lab) out.push(`# Lab:\n${e.s5_lab}`);
+        if (e.s5_exams) out.push(`# Exames:\n${e.s5_exams}`);
+        if (e.s5_imp) out.push(`# Impressão: ${e.s5_imp}`);
+        if (e.s5_prog) out.push(`# Programação:\n${e.s5_prog}`);
+      }
+      // 6
+      if (e.s6_use || e.s6_img || e.s6_lab || e.s6_exams || e.s6_other || e.s6_prog) {
+        out.push(`\n6) METABÓLICO:`);
+        if (e.s6_use) out.push(`# Em uso:\n${e.s6_use}`);
+        if (e.s6_img) out.push(`# Imagem:\n${e.s6_img}`);
+        if (e.s6_lab) out.push(`# Lab:\n${e.s6_lab}`);
+        if (e.s6_exams) out.push(`# Exames:\n${e.s6_exams}`);
+        if (e.s6_other) out.push(e.s6_other);
+        if (e.s6_prog) out.push(`# Programação:\n${e.s6_prog}`);
+      }
+      // 7
+      if (e.s7_past || e.s7_labs || e.s7_prog) {
+        out.push(`\n7) IMUNOLÓGICO:`);
+        if (e.s7_past) out.push(`# Fez uso de:\n${e.s7_past}`);
+        if (e.s7_labs) out.push(`# Exames:\n${e.s7_labs}`);
+        if (e.s7_prog) out.push(`# Programação:\n${e.s7_prog}`);
+      }
+      // 8
+      if (e.s8_diet || e.s8_thHv || e.s8_thVeh || e.s8_tht || e.s8_exams) {
+        out.push(`\n8) NUTRICIONAL E TAXA HÍDRICA:`);
+        if (e.s8_diet) out.push(`- ${e.s8_diet}`);
+        if (e.s8_thHv) out.push(`- TH HV: ${e.s8_thHv}`);
+        if (e.s8_thVeh) out.push(`- TH veículo: ${e.s8_thVeh}`);
+        if (e.s8_tht) out.push(`- THT: ${e.s8_tht}`);
+        if (e.s8_exams) out.push(`# Exames:\n${e.s8_exams}`);
       }
       // 2
       if (e.s2_title || e.s2_use || e.s2_past || e.s2_vent || e.s2_imp || e.s2_prog) {
@@ -1384,6 +1487,209 @@
       } catch {
         showToast('Selecione o texto manualmente para copiar.');
       }
+    });
+
+    // ==================== IMPORTAR EVOLUÇÃO PRONTA (PARSER INVERSO) ====================
+    document.getElementById('importEvoModalBtn').addEventListener('click', () => {
+      document.getElementById('importEvoTextarea').value = '';
+      document.getElementById('importEvoModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('importEvoTextarea').focus(), 100);
+    });
+    const closeImportModal = () => document.getElementById('importEvoModal').classList.add('hidden');
+    document.getElementById('closeImportEvoModalBtn').addEventListener('click', closeImportModal);
+    document.getElementById('cancelImportEvoBtn').addEventListener('click', closeImportModal);
+
+    function parseDateBRtoISO(str) {
+      const m = str && str.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+      if (!m) return '';
+      let [, d, mo, y] = m;
+      if (y.length === 2) y = '20' + y;
+      return `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
+    }
+
+    function parseEvolutionText(raw) {
+      const text = raw.replace(/\r\n/g, '\n');
+      const data = {};
+
+      // Cabeçalho: Di, IH, Idade, Peso, SC, Alergia, Colonização
+      const diM = text.match(/Di\s*:\s*([\d\/]+)/i);
+      if (diM) data.diUtip = parseDateBRtoISO(diM[1]);
+      const ihM = text.match(/IH\s*:\s*([\d\/]+)/i);
+      if (ihM) data.ihDate = parseDateBRtoISO(ihM[1]);
+      const ageM = text.match(/#\s*Idade\s*:\s*(.+)/i);
+      if (ageM) data.age = ageM[1].trim();
+      const weightLineM = text.match(/#\s*Peso\s*:\s*(.+)/i);
+      if (weightLineM) {
+        const wStr = weightLineM[1].trim();
+        data.weightHistory = wStr;
+        const nums = wStr.match(/(\d+[.,]\d+|\d+)\s*kg/gi);
+        if (nums && nums.length) {
+          const last = nums[nums.length - 1].replace(/kg/i, '').trim().replace(',', '.');
+          data.weight = last;
+        }
+      }
+      const scM = text.match(/#\s*SC\s*:\s*(.+)/i);
+      if (scM) data.sc = scM[1].trim();
+      const alM = text.match(/#\s*ALERGIA(?:\s+A)?\s*:?\s*(.+)/i);
+      if (alM) data.allergies = alM[1].trim();
+      const colM = text.match(/#\s*Coloniza[çc][ãa]o\s*:\s*(.+)/i);
+      if (colM) data.colonization = colM[1].trim();
+
+      // Auxiliar para capturar blocos entre cabeçalhos
+      function grabSection(startRe, endRe) {
+        const s = text.search(startRe);
+        if (s === -1) return '';
+        const after = text.slice(s).replace(startRe, '');
+        const e = endRe ? after.search(endRe) : -1;
+        return (e === -1 ? after : after.slice(0, e)).trim();
+      }
+
+      const dxMain = grabSection(/#\s*Diagn[óo]sticos\s+principais\s*:?/i, /\n\s*#\s*(Diagn[óo]sticos\s+secund[áa]rios|Coloniza|[ÚU]ltimas\s+24|EXAME\s+F[ÍI]SICO)/i);
+      if (dxMain) data.dxMain = dxMain;
+
+      const dxSec = grabSection(/#\s*Diagn[óo]sticos\s+secund[áa]rios\s*:?/i, /\n\s*#\s*(Coloniza|[ÚU]ltimas\s+24|EXAME\s+F[ÍI]SICO)/i);
+      if (dxSec) data.dxSec = dxSec;
+
+      // Últimas 24h
+      const h24Block = grabSection(/#\s*[ÚU]ltimas\s+24\s*horas[^\n]*:?/i, /\n\s*(?:#\s*)?EXAME\s+F[ÍI]SICO/i);
+      if (h24Block) {
+        const getVal = (re) => { const m = h24Block.match(re); return m ? m[1].trim() : ''; };
+        const vin = getVal(/Entrada\s*:\s*([\d.,]+)/i); if (vin) data.volIn = vin.replace(',', '.');
+        const vout = getVal(/Sa[íi]da\s*:\s*([\d.,]+)/i); if (vout) data.volOut = vout.replace(',', '.');
+        const dr = getVal(/Diurese\s*:\s*(?:[\d.,]+\s*ml\s*>>?\s*)?([\d.,]+)\s*ml\/kg\/h/i); if (dr) data.diuresisRate = dr;
+        const dml = getVal(/Diurese\s*:\s*([\d.,]+)\s*ml(?!\/kg)/i); if (dml) data.diuresisMl = dml.replace(',', '.');
+        const ev = getVal(/Evacua[çc][ãa]o\s*:\s*(.+)/i); if (ev) data.evacuation = ev;
+        const vom = getVal(/V[ôo]mito\s*:\s*(.+)/i); if (vom) data.vomiting = vom;
+        const gd = getVal(/Drenagem\s+g[áa]strica\s*:\s*([\d.,]+)/i); if (gd) data.gastricDrain = gd.replace(',', '.');
+        const tax = getVal(/(?:Tax|Temp)\s*:\s*([^\n°º]+)(?:[°º]C)?/i); if (tax) data.tax = tax.trim();
+        const fc = getVal(/FC\s*:\s*([^\nbpm]+)(?:bpm)?/i); if (fc) data.fc = fc.trim();
+        const fr = getVal(/FR\s*:\s*([^\nirpm]+)(?:irpm)?/i); if (fr) data.fr = fr.trim();
+        const pas = getVal(/PAS\s*:\s*([^\nmmHg]+)(?:mmHg)?/i); if (pas) data.pas = pas.trim();
+        const pad = getVal(/PAD\s*:\s*([^\nmmHg]+)(?:mmHg)?/i); if (pad) data.pad = pad.trim();
+        const pam = getVal(/PAM\s*:\s*([^\nmmHg]+)(?:mmHg)?/i); if (pam) data.pam = pam.trim();
+        const spo2 = getVal(/SatO2\s*:\s*([^\n%]+)%?/i); if (spo2) data.spo2 = spo2.trim();
+        const hgt = getVal(/HGT\s*:\s*([^\nmg]+)(?:mg\/dl)?/i); if (hgt) data.hgt = hgt.trim();
+      }
+
+      // Exame físico
+      const efBlock = grabSection(/(?:#\s*)?EXAME\s+F[ÍI]SICO\s*:?/i, /\n\s*SISTEMAS\s*:?/i);
+      if (efBlock) {
+        const lines = efBlock.split('\n');
+        const genLines = [];
+        let firstVitals = false;
+        lines.forEach(line => {
+          const l = line.trim();
+          if (!l) return;
+          if (!firstVitals && /FC\s*\d|Sinais\s+vitais/i.test(l)) { data.efVitals = l; firstVitals = true; }
+          else if (/^ACV\s*:/i.test(l)) data.efAcv = l.replace(/^ACV\s*:\s*/i, '');
+          else if (/^AR\s*:/i.test(l)) data.efAr = l.replace(/^AR\s*:\s*/i, '');
+          else if (/^ABD\s*:/i.test(l)) data.efAbd = l.replace(/^ABD\s*:\s*/i, '');
+          else if (/^MMII|^MMSS|^Extremidades\s*:/i.test(l)) data.efExt = (data.efExt ? data.efExt + '\n' : '') + l;
+          else if (/^Genit[áa]lia\s*:/i.test(l)) data.efGen = l.replace(/^Genit[áa]lia\s*:\s*/i, '');
+          else genLines.push(l);
+        });
+        if (genLines.length) data.efGeneral = genLines.join('\n');
+      }
+
+      // Sistemas (1 a 8)
+      const sysBlock = grabSection(/\bSISTEMAS\s*:?/i, /\n\s*(IMPRESS[ÃA]O|CONDUTAS|PROGRAMA[ÇC][ÃA]O)\s*:/i);
+      if (sysBlock) {
+        const splitSys = (numRe, nextRe) => {
+          const s = sysBlock.search(numRe);
+          if (s === -1) return '';
+          const after = sysBlock.slice(s);
+          const firstNl = after.indexOf('\n');
+          const headerLine = firstNl === -1 ? after : after.slice(0, firstNl);
+          const body = firstNl === -1 ? '' : after.slice(firstNl + 1);
+          const e = nextRe ? body.search(nextRe) : -1;
+          return { header: headerLine.trim(), body: (e === -1 ? body : body.slice(0, e)).trim() };
+        };
+
+        const parseSub = (body, keyMap) => {
+          if (!body) return;
+          const markerRe = /(?:^|\n)\s*(#\s*(?:Em uso(?: de)?|Exames|Suporte ventilat[óo]rio|Invas[õo]es|Lab|Culturas|Outros exames|Imagem|Hemocomponentes|Impress[ãa]o|Programa[çc][ãa]o|Fez uso(?: de)?)|\*\*\s*Fez(?: uso)?)\s*:?/gi;
+          const matches = [];
+          let m;
+          while ((m = markerRe.exec(body)) !== null) {
+            matches.push({ idx: m.index, end: markerRe.lastIndex, label: m[1].toLowerCase() });
+          }
+          for (let i = 0; i < matches.length; i++) {
+            const val = body.slice(matches[i].end, i + 1 < matches.length ? matches[i + 1].idx : body.length).trim();
+            if (!val) continue;
+            const lb = matches[i].label;
+            for (const [pattern, field] of keyMap) {
+              if (pattern.test(lb)) { data[field] = data[field] ? data[field] + '\n' + val : val; break; }
+            }
+          }
+        };
+
+        const s1 = splitSys(/(?:^|\n)\s*(?:1\)\s*)?NEUROL[ÓO]GICO[^\n]*/i, /(?:^|\n)\s*(?:2\)\s*)?RESPIRAT[ÓO]RIO/i);
+        if (s1) parseSub(s1.body, [[/em uso/, 's1_use'], [/exames/, 's1_exams'], [/impress/, 's1_imp'], [/programa/, 's1_prog']]);
+
+        const s2 = splitSys(/(?:^|\n)\s*(?:2\)\s*)?RESPIRAT[ÓO]RIO[^\n]*/i, /(?:^|\n)\s*(?:3\)\s*)?(?:INFECCIOSO|HEMODIN)/i);
+        if (s2) {
+          const t = s2.header.replace(/^.*RESPIRAT[ÓO]RIO\s*:?\s*/i, '').trim();
+          if (t) data.s2_title = t;
+          parseSub(s2.body, [[/em uso/, 's2_use'], [/fez/, 's2_past'], [/suporte/, 's2_vent'], [/exames/, 's2_exams'], [/impress/, 's2_imp'], [/programa/, 's2_prog']]);
+        }
+
+        const s3 = splitSys(/(?:^|\n)\s*(?:3\)\s*)?INFECCIOSO[^\n]*/i, /(?:^|\n)\s*(?:4\)\s*)?(?:HEMODIN|HEMATOL)/i);
+        if (s3) {
+          const t = s3.header.replace(/^.*INFECCIOSO\s*:?\s*/i, '').trim();
+          if (t) data.s3_title = t;
+          parseSub(s3.body, [[/em uso/, 's3_use'], [/fez/, 's3_past'], [/invas/, 's3_inv'], [/lab/, 's3_lab'], [/cultura/, 's3_cult'], [/outros exames|exames/, 's3_other'], [/impress/, 's3_imp'], [/programa/, 's3_prog']]);
+        }
+
+        const s4 = splitSys(/(?:^|\n)\s*(?:[34]\)\s*)?HEMODIN[ÂA]MICO[^\n]*/i, /(?:^|\n)\s*(?:5\)\s*)?HEMATOL[ÓO]GICO/i);
+        if (s4) parseSub(s4.body, [[/em uso/, 's4_use'], [/fez/, 's4_past'], [/exames/, 's4_exams'], [/impress/, 's4_imp'], [/programa/, 's4_prog']]);
+
+        const s5 = splitSys(/(?:^|\n)\s*(?:5\)\s*)?HEMATOL[ÓO]GICO[^\n]*/i, /(?:^|\n)\s*(?:6\)\s*)?METAB[ÓO]LICO/i);
+        if (s5) parseSub(s5.body, [[/em uso/, 's5_use'], [/hemocomp/, 's5_hemo'], [/lab/, 's5_lab'], [/exames/, 's5_exams'], [/impress/, 's5_imp'], [/programa/, 's5_prog']]);
+
+        const s6 = splitSys(/(?:^|\n)\s*(?:6\)\s*)?METAB[ÓO]LICO[^\n]*/i, /(?:^|\n)\s*(?:7\)\s*)?(?:IMUNOL[ÓO]GICO|NUTRICIONAL)/i);
+        if (s6) parseSub(s6.body, [[/em uso/, 's6_use'], [/imagem/, 's6_img'], [/lab/, 's6_lab'], [/exames/, 's6_exams'], [/programa/, 's6_prog']]);
+
+        const s7 = splitSys(/(?:^|\n)\s*(?:7\)\s*)?IMUNOL[ÓO]GICO[^\n]*/i, /(?:^|\n)\s*(?:8\)\s*)?NUTRICIONAL/i);
+        if (s7) parseSub(s7.body, [[/fez/, 's7_past'], [/exames/, 's7_labs'], [/programa/, 's7_prog']]);
+
+        const s8 = splitSys(/(?:^|\n)\s*(?:[78]\)\s*)?NUTRICIONAL[^\n]*/i, null);
+        if (s8) {
+          const dietM = s8.body.match(/-\s*(Dieta[^\n]+)/i); if (dietM) data.s8_diet = dietM[1].trim();
+          const hvM = s8.body.match(/TH\s*HV\s*:\s*([^\n]+)/i); if (hvM) data.s8_thHv = hvM[1].trim();
+          const vehM = s8.body.match(/TH\s*ve[íi]culo\s*:\s*([^\n]+)/i); if (vehM) data.s8_thVeh = vehM[1].trim();
+          const thtM = s8.body.match(/THT\s*:\s*([^\n]+)/i); if (thtM) data.s8_tht = thtM[1].trim();
+          parseSub(s8.body, [[/exames/, 's8_exams']]);
+        }
+      }
+
+      // Finais
+      const finalImp = grabSection(/(?:^|\n)\s*IMPRESS[ÃA]O\s*:/i, /\n\s*(CONDUTAS|PROGRAMA[ÇC][ÃA]O)\s*:/i);
+      if (finalImp) data.finalImp = finalImp;
+      const conducts = grabSection(/(?:^|\n)\s*CONDUTAS\s*:/i, /\n\s*PROGRAMA[ÇC][ÃA]O\s*:/i);
+      if (conducts) data.conducts = conducts;
+      const programming = grabSection(/(?:^|\n)\s*PROGRAMA[ÇC][ÃA]O\s*:/i, null);
+      if (programming) data.programming = programming;
+
+      return data;
+    }
+
+    document.getElementById('runImportEvoBtn').addEventListener('click', () => {
+      const raw = document.getElementById('importEvoTextarea').value.trim();
+      if (!raw) {
+        showToast('Cole o texto de uma evolução primeiro.');
+        return;
+      }
+      const parsed = parseEvolutionText(raw);
+      const evo = getCurrentEvo();
+      Object.keys(parsed).forEach(k => {
+        if (parsed[k] !== undefined && parsed[k] !== '') evo[k] = parsed[k];
+      });
+      evo.needs24hUpdate = false;
+      saveBeds();
+      populateModal();
+      renderGrid();
+      closeImportModal();
+      showToast('Evolução importada com sucesso!');
     });
 
     // ==================== CONFIGURAÇÕES & BACKUP ====================
